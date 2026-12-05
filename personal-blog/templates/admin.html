@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Personal Blog{% endblock %}
+{% block content %}
+<header class="row">
+  <h1>Personal Blog</h1>
+  <a href="{{ url_for('new') }}">+ Add</a>
+</header>
+<ul class="articles">
+  {% for a in articles %}
+  <li>
+    <a href="{{ url_for('article', article_id=a.id) }}">{{ a.title }}</a>
+    <span class="actions">
+      <a href="{{ url_for('edit', article_id=a.id) }}">Edit</a>
+      <a href="{{ url_for('delete', article_id=a.id) }}">Delete</a>
+    </span>
+  </li>
+  {% else %}
+  <li class="muted">No articles yet. Use “+ Add” to write one.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

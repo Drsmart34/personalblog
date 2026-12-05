@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Personal Blog{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+{% for e in errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+<form method="post" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input name="title" placeholder="Article Title" aria-label="Article Title" value="{{ article.title }}" required>
+  <input type="date" name="date" aria-label="Publishing Date" title="Publishing Date" value="{{ article.date }}" required>
+  <textarea name="content" rows="14" placeholder="Content" aria-label="Content" required>
+{{ article.content }}</textarea>
+  <button>{{ button }}</button>
+</form>
+{% endblock %}

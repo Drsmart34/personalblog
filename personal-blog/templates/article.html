@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} · Personal Blog{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ article.title }}</h1>
+  <time datetime="{{ article.date }}">{{ article.date | pretty_date }}</time>
+  <div class="body">{{ article.content }}</div>
+</article>
+{% endblock %}

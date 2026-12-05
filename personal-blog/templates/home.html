@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Personal Blog</h1>
+<ul class="articles">
+  {% for a in articles %}
+  <li>
+    <a href="{{ url_for('article', article_id=a.id) }}">{{ a.title }}</a>
+    <time datetime="{{ a.date }}">{{ a.date | pretty_date }}</time>
+  </li>
+  {% else %}
+  <li class="muted">No articles yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
